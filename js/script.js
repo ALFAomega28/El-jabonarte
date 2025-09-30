@@ -319,7 +319,44 @@ console.log(`
 🌿 ¡Bienvenido a El Jabonarte! 🌿
 Página web cargada correctamente.
 Desarrollada con HTML, CSS y JavaScript puro.
+Chatbot integrado para atención al cliente.
 `);
+
+/* ===========================================
+   INTEGRACIÓN CON CHATBOT
+   =========================================== */
+
+// Función para inicializar el chatbot
+function initChatbot() {
+    // Esperar a que el chatbot esté disponible
+    const checkChatbot = setInterval(() => {
+        if (window.chatbase && window.chatbase("getState") === "initialized") {
+            console.log('Chatbot de El Jabonarte inicializado correctamente');
+            
+            // Configurar mensaje de bienvenida personalizado
+            if (window.chatbase) {
+                window.chatbase("setConfig", {
+                    welcomeMessage: "¡Hola! Soy el asistente virtual de El Jabonarte. ¿En qué puedo ayudarte hoy? 🌿",
+                    brandName: "El Jabonarte",
+                    brandColor: "#3E6D5A"
+                });
+            }
+            
+            clearInterval(checkChatbot);
+        }
+    }, 1000);
+    
+    // Timeout después de 10 segundos
+    setTimeout(() => {
+        clearInterval(checkChatbot);
+    }, 10000);
+}
+
+// Inicializar chatbot cuando la página esté lista
+document.addEventListener('DOMContentLoaded', function() {
+    // Pequeño delay para asegurar que el script del chatbot se haya cargado
+    setTimeout(initChatbot, 2000);
+});
 
 // Agregar información de depuración
 if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {

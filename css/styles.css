@@ -569,6 +569,55 @@ html {
     scroll-behavior: smooth;
 }
 
+/* ===========================================
+   CHATBOT PERSONALIZADO
+   =========================================== */
+
+/* Estilos para el chatbot de Chatbase */
+#chatbase-widget {
+    z-index: 9999 !important;
+}
+
+/* Personalización del botón del chatbot */
+[data-chatbase-widget] {
+    background: linear-gradient(135deg, #3E6D5A, #2d5a4a) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 20px rgba(62, 109, 90, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-chatbase-widget]:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 6px 25px rgba(62, 109, 90, 0.4) !important;
+}
+
+/* Estilos para el contenedor del chat */
+.chatbase-chat-container {
+    border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Personalización del header del chat */
+.chatbase-header {
+    background: linear-gradient(135deg, #3E6D5A, #2d5a4a) !important;
+    color: white !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Estilos para los mensajes del bot */
+.chatbase-message-bot {
+    background: #f8f9fa !important;
+    color: #333 !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Estilos para los mensajes del usuario */
+.chatbase-message-user {
+    background: linear-gradient(135deg, #3E6D5A, #2d5a4a) !important;
+    color: white !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
 /* Estilos para el scroll personalizado */
 ::-webkit-scrollbar {
     width: 8px;
