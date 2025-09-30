@@ -47,7 +47,7 @@ function initSmoothScrolling() {
 }
 
 /* ===========================================
-   FUNCIONALIDAD DEL FORMULARIO DE CONTACTO
+   FUNCIONALIDAD DEL FORMULARIO DE CONTACTO CON FORMSPREE
    =========================================== */
 function initContactForm() {
     // Obtener el formulario de contacto
@@ -59,42 +59,47 @@ function initContactForm() {
         return;
     }
     
+    // Verificar si hay un parámetro de éxito en la URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success') === 'true') {
+        showSuccessMessage();
+        // Limpiar la URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    
     // Agregar evento de envío al formulario
     contactForm.addEventListener('submit', function(e) {
-        // Prevenir el envío por defecto del formulario
-        e.preventDefault();
-        
         // Obtener los datos del formulario
         const formData = new FormData(contactForm);
         const nombre = formData.get('nombre');
-        const correo = formData.get('correo');
+        const email = formData.get('email');
         const mensaje = formData.get('mensaje');
+        const asunto = formData.get('asunto');
         
-        // Validar que todos los campos estén completos
-        if (!nombre || !correo || !mensaje) {
-            alert('Por favor, completa todos los campos del formulario.');
+        // Validar que todos los campos requeridos estén completos
+        if (!nombre || !email || !mensaje || !asunto) {
+            showErrorMessage('Por favor, completa todos los campos requeridos del formulario.');
             return;
         }
         
-        // Validar formato de email básico
+        // Validar formato de email
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(correo)) {
-            alert('Por favor, ingresa un correo electrónico válido.');
+        if (!emailRegex.test(email)) {
+            showErrorMessage('Por favor, ingresa un correo electrónico válido.');
             return;
         }
         
-        // Simular envío del formulario
-        console.log('Formulario enviado correctamente');
+        // Mostrar indicador de carga
+        showLoadingMessage();
+        
+        // El formulario se enviará automáticamente a Formspree
+        // No necesitamos prevenir el comportamiento por defecto
+        console.log('Enviando formulario a Formspree...');
         console.log('Datos del formulario:');
         console.log('- Nombre:', nombre);
-        console.log('- Correo:', correo);
+        console.log('- Email:', email);
+        console.log('- Asunto:', asunto);
         console.log('- Mensaje:', mensaje);
-        
-        // Mostrar mensaje de confirmación al usuario
-        showSuccessMessage();
-        
-        // Limpiar el formulario
-        contactForm.reset();
     });
 }
 
@@ -148,6 +153,78 @@ function showSuccessMessage() {
             successMessage.parentNode.removeChild(successMessage);
         }
     }, 4000);
+}
+
+/* ===========================================
+   MOSTRAR MENSAJE DE ERROR
+   =========================================== */
+function showErrorMessage(message) {
+    // Crear elemento de mensaje de error
+    const errorMessage = document.createElement('div');
+    errorMessage.innerHTML = `
+        <div style="
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            animation: slideInRight 0.5s ease-out;
+        ">
+            ❌ ${message}
+        </div>
+    `;
+    
+    // Agregar el mensaje al body
+    document.body.appendChild(errorMessage);
+    
+    // Remover el mensaje después de 5 segundos
+    setTimeout(() => {
+        if (errorMessage.parentNode) {
+            errorMessage.parentNode.removeChild(errorMessage);
+        }
+    }, 5000);
+}
+
+/* ===========================================
+   MOSTRAR MENSAJE DE CARGA
+   =========================================== */
+function showLoadingMessage() {
+    // Crear elemento de mensaje de carga
+    const loadingMessage = document.createElement('div');
+    loadingMessage.innerHTML = `
+        <div style="
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            animation: slideInRight 0.5s ease-out;
+        ">
+            ⏳ Enviando mensaje...
+        </div>
+    `;
+    
+    // Agregar el mensaje al body
+    document.body.appendChild(loadingMessage);
+    
+    // Remover el mensaje después de 3 segundos
+    setTimeout(() => {
+        if (loadingMessage.parentNode) {
+            loadingMessage.parentNode.removeChild(loadingMessage);
+        }
+    }, 3000);
 }
 
 /* ===========================================

@@ -54,3 +54,4 @@ Peaceful spa-like setting with natural soap products, zen atmosphere, plants and
 2. `artisanal-crafting.jpg` - Elaboración Artesanal
 3. `diverse-skin.jpg` - Para Todo Tipo de Piel
 4. `wellness-commitment.jpg` - Compromiso con el Bienestar
+
